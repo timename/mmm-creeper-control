@@ -1,0 +1,15 @@
+name: MMMWorldCreeperControl
+version: 1.5.0
+main: local.mmm.creepercontrol.MMMWorldCreeperControlPlugin
+api-version: "1.21"
+author: Xiaomenxin
+commands:
+  mmmcreepercontrol:
+    description: 重载 MMMWorldCreeperControl 配置
+    usage: /<command> reload
+    aliases:
+      - mcc
+permissions:
+  mmmcreepercontrol.reload:
+    description: 允许重载 MMMWorldCreeperControl 配置
+    default: op

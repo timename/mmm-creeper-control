@@ -1,0 +1,80 @@
+# 是否输出调试日志。
+# 默认关闭，只有排查问题时才建议改为 true。
+debug_logging: false
+
+# 按世界分别控制苦力怕爆炸行为。
+# 只有写在这里的世界才会应用规则，未配置的世界不处理。
+#
+# 伤害判断优先级：
+# 1. 玩家
+# 2. 珍贵 NPC
+# 3. 敌对怪物
+# 4. 普通生物
+#
+# 这样可以避免“村民也算生物”这类规则重叠问题。
+#
+# 规则说明：
+# protect_blocks:
+#   true  = 苦力怕仍会爆炸，但不会破坏方块，适合保护玩家建筑
+#   false = 苦力怕可以正常炸毁方块
+#
+# cancel_explosion:
+#   true  = 直接取消爆炸。不会炸方块，也不会产生正常爆炸效果
+#   false = 不取消爆炸
+#
+# prevent_fire:
+#   true  = 不让苦力怕爆炸点燃火焰
+#   false = 允许爆炸带火
+#
+# prevent_player_damage:
+#   true  = 苦力怕不会伤害玩家
+#   false = 苦力怕可以正常伤害玩家
+#
+# prevent_monster_damage:
+#   true  = 苦力怕不会伤害敌对怪物
+#   false = 苦力怕可以正常伤害敌对怪物
+#
+# prevent_passive_mob_damage:
+#   true  = 苦力怕不会伤害普通生物
+#           当前主要包括：牛、羊、猪、鸡、马、猫、狼、铁傀儡、雪傀儡等
+#   false = 苦力怕可以正常伤害这些普通生物
+#
+# prevent_valuable_npc_damage:
+#   true  = 苦力怕不会伤害珍贵 NPC
+#           当前默认包括：村民、流浪商人
+#   false = 苦力怕可以正常伤害这些珍贵 NPC
+#
+# 默认策略：
+# - 不炸方块
+# - 不伤害玩家
+# - 会正常伤害敌对怪物
+# - 不伤害普通生物
+# - 不伤害村民和流浪商人
+# - 不点火
+worlds:
+  world:
+    protect_blocks: true
+    cancel_explosion: false
+    prevent_fire: true
+    prevent_player_damage: true
+    prevent_monster_damage: false
+    prevent_passive_mob_damage: true
+    prevent_valuable_npc_damage: true
+
+  world_nether:
+    protect_blocks: true
+    cancel_explosion: false
+    prevent_fire: true
+    prevent_player_damage: true
+    prevent_monster_damage: false
+    prevent_passive_mob_damage: true
+    prevent_valuable_npc_damage: true
+
+  world_the_end:
+    protect_blocks: true
+    cancel_explosion: false
+    prevent_fire: true
+    prevent_player_damage: true
+    prevent_monster_damage: false
+    prevent_passive_mob_damage: true
+    prevent_valuable_npc_damage: true
