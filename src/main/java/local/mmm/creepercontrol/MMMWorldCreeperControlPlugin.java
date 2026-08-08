@@ -11,6 +11,7 @@ import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Animals;
 import org.bukkit.entity.Creeper;
 import org.bukkit.entity.Entity;
+import org.bukkit.entity.Enderman;
 import org.bukkit.entity.Golem;
 import org.bukkit.entity.Monster;
 import org.bukkit.entity.Player;
@@ -20,6 +21,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.event.entity.EntityChangeBlockEvent;
 import org.bukkit.event.entity.EntityExplodeEvent;
 import org.bukkit.event.entity.ExplosionPrimeEvent;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -110,7 +112,8 @@ public final class MMMWorldCreeperControlPlugin extends JavaPlugin implements Li
                     section.getBoolean("prevent_player_damage", true),
                     section.getBoolean("prevent_monster_damage", false),
                     section.getBoolean("prevent_passive_mob_damage", true),
-                    section.getBoolean("prevent_valuable_npc_damage", true)
+                    section.getBoolean("prevent_valuable_npc_damage", true),
+                    section.getBoolean("prevent_enderman_block_change", true)
             ));
         }
     }
@@ -155,6 +158,22 @@ public final class MMMWorldCreeperControlPlugin extends JavaPlugin implements Li
             event.setYield(0.0F);
             debug("Protected " + removedBlocks + " block(s) from creeper explosion in world=" + creeper.getWorld().getName());
         }
+    }
+
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    public void onEndermanChangeBlock(EntityChangeBlockEvent event) {
+        if (!(event.getEntity() instanceof Enderman enderman)) {
+            return;
+        }
+
+        WorldRule rule = getRule(enderman.getWorld());
+        if (rule == null || !rule.preventEndermanBlockChange()) {
+            return;
+        }
+
+        event.setCancelled(true);
+        debug("Prevented enderman block change block=" + event.getBlock().getType()
+                + " in world=" + enderman.getWorld().getName());
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)

@@ -7,6 +7,7 @@ record WorldRule(
         boolean preventPlayerDamage,
         boolean preventMonsterDamage,
         boolean preventPassiveMobDamage,
-        boolean preventValuableNpcDamage
+        boolean preventValuableNpcDamage,
+        boolean preventEndermanBlockChange
 ) {
 }

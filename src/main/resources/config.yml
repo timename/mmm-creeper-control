@@ -44,6 +44,10 @@ debug_logging: false
 #           当前默认包括：村民、流浪商人
 #   false = 苦力怕可以正常伤害这些珍贵 NPC
 #
+# prevent_enderman_block_change:
+#   true  = 禁止末影人搬起或放下方块
+#   false = 允许末影人按原版行为搬动方块
+#
 # 默认策略：
 # - 不炸方块
 # - 不伤害玩家
@@ -60,6 +64,7 @@ worlds:
     prevent_monster_damage: false
     prevent_passive_mob_damage: true
     prevent_valuable_npc_damage: true
+    prevent_enderman_block_change: true
 
   world_nether:
     protect_blocks: true
@@ -69,6 +74,7 @@ worlds:
     prevent_monster_damage: false
     prevent_passive_mob_damage: true
     prevent_valuable_npc_damage: true
+    prevent_enderman_block_change: true
 
   world_the_end:
     protect_blocks: true
@@ -78,3 +84,4 @@ worlds:
     prevent_monster_damage: false
     prevent_passive_mob_damage: true
     prevent_valuable_npc_damage: true
+    prevent_enderman_block_change: true
