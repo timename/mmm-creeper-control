@@ -1,5 +1,5 @@
 name: MMMWorldCreeperControl
-version: 1.5.0
+version: 1.6.0
 main: local.mmm.creepercontrol.MMMWorldCreeperControlPlugin
 api-version: "1.21"
 author: Xiaomenxin
